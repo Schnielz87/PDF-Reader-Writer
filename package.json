@@ -7,11 +7,41 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test"
+    "test": "node --test",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win portable --x64"
   },
   "dependencies": {
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.5.438",
     "vite": "8.4.5"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "main": "desktop/main.cjs",
+  "productName": "PDF Reader and Writer",
+  "build": {
+    "appId": "de.fundbrueder.pdfreaderwriter",
+    "productName": "PDF Reader and Writer",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "PDF-Reader-Writer-Portable-${version}-x64.exe"
+    },
+    "asar": true
   }
 }

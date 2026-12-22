@@ -36,3 +36,11 @@ PDF.js rendert die Seiten, pdf-lib schreibt das Ergebnis. Vite bündelt die App 
 npm test
 npm run build
 ```
+
+## Windows-EXE
+
+Die portable 64-Bit-EXE startet per Doppelklick in einem eigenen Fenster. Node.js wird auf dem Zielrechner nicht benötigt. Der Build ist unsigniert, weshalb Windows eine SmartScreen-Warnung anzeigen kann.
+
+Unter [GitHub Actions](https://github.com/Schnielz87/PDF-Reader-Writer/actions/workflows/windows.yml) den neuesten erfolgreichen Lauf öffnen und unter **Artifacts** das Paket **PDF-Reader-Writer-Windows-x64** herunterladen. ZIP entpacken und die EXE starten. Artefakte sind 30 Tage verfügbar. Der Workflow kann über **Run workflow** erneut gestartet werden.
+
+Für einen eigenen Windows-Build mit Node.js 24: `npm ci` und `npm run dist:win`. Die EXE liegt anschließend unter `release/`.
