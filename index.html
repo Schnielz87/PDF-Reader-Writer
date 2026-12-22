@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PDF Reader &amp; Writer</title></head>
+<body>
+<header><div class="brand"><span class="logo">PDF</span><strong>Reader &amp; Writer</strong></div><div class="header-actions"><button id="open">PDF öffnen</button><button id="save" class="primary" disabled>PDF speichern</button></div></header>
+<nav class="toolbar" aria-label="Werkzeuge">
+<div class="group"><button data-tool="select" class="active">Auswählen</button><button data-tool="text">Text</button><button id="signature">Unterschrift</button><button data-tool="draw">Zeichnen</button></div>
+<div class="group"><button id="undo">Rückgängig</button><button id="remove">Löschen</button></div>
+<div class="group"><button id="minus" aria-label="Verkleinern">−</button><span id="zoom">100 %</span><button id="plus" aria-label="Vergrößern">+</button></div>
+</nav>
+<main>
+<aside class="pages"><h2>Seiten</h2><button id="append">PDF hinzufügen</button><div id="pageList"></div><div class="page-actions"><button id="rotate">Drehen</button><button id="deletePage">Entfernen</button></div></aside>
+<section id="workspace" aria-label="PDF Arbeitsfläche">
+<div id="empty"><div class="empty-icon">PDF</div><h1>PDF hier ablegen</h1><p>Ziehe eine oder mehrere PDF-Dateien in dieses Fenster.</p><button class="primary" id="emptyOpen">Dateien auswählen</button></div>
+<div id="sheet" hidden><canvas id="pdfCanvas"></canvas><div id="overlay"></div></div>
+</section>
+<aside class="properties"><h2>Eigenschaften</h2>
+<p id="hint">Öffne eine PDF und wähle ein Werkzeug.</p>
+<div id="stylePanel"><label>Text / Inhalt<textarea id="content" rows="3" placeholder="z. B. Max Mustermann"></textarea></label>
+<label>Schriftgröße (pt)<input id="fontSize" type="number" min="6" max="120" value="12"></label>
+<label>Farbe<input id="color" type="color" value="#172438"></label>
+<label>Unterschrift / Bildgröße (pt)<input id="imageWidth" type="number" min="20" max="1000" value="140"></label>
+<button id="apply">Auswahl übernehmen</button></div>
+<div id="forms"></div>
+</aside>
+</main>
+<footer><span id="status">Bereit</span><span>Lokale Bearbeitung</span></footer>
+<input id="files" type="file" accept="application/pdf,.pdf" multiple hidden>
+<dialog id="signDialog"><h2>Unterschrift erstellen</h2><p>Mit Maus oder Finger unterschreiben oder ein Bild wählen.</p>
+<canvas id="signCanvas" width="600" height="200"></canvas>
+<div class="dialog-actions"><button id="clearSign">Leeren</button><button id="signImage">Bild wählen</button><button id="cancelSign">Abbrechen</button><button id="useSign" class="primary">Übernehmen</button></div>
+<input id="signFile" type="file" accept="image/png,image/jpeg" hidden></dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>
